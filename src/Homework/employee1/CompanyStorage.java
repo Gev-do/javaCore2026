@@ -1,55 +1,70 @@
+
 package Homework.employee1;
+
+import Homework.employee1.exception.CompanyNotFoundException;
+import Homework.employee1.exception.DuplicateEmployeeException;
 
 public class CompanyStorage {
 
-        private Company[] companies = new Company[10];
-        private int size = 0;
+    private Company[] companies = new Company[10];
+    private int size = 0;
 
-        public boolean add(Company company) {
+    public boolean add(Company company)
+            throws DuplicateEmployeeException {
 
-            if (getById(company.getCompanyId()) != null) {
-                System.out.println("Company already exists!");
-                return false;
-            }
+        try {
+            getById(company.getCompanyId());
 
-            if (size == companies.length) {
-                Company[] newCompanies = new Company[companies.length * 2];
+            throw new DuplicateEmployeeException(
+                    "Company already exists!"
+            );
 
-                for (int i = 0; i < size; i++) {
-                    newCompanies[i] = companies[i];
-                }
-
-                companies = newCompanies;
-            }
-
-            companies[size] = company;
-            size++;
-
-            return true;
+        } catch (CompanyNotFoundException e) {
+            // Company does not exist.
         }
 
-        public void printAll() {
-
-            if (size == 0) {
-                System.out.println("No companies found.");
-                return;
-            }
+        if (size == companies.length) {
+            Company[] newCompanies =
+                    new Company[companies.length * 2];
 
             for (int i = 0; i < size; i++) {
-                System.out.println(companies[i]);
-                System.out.println("-------------------");
+                newCompanies[i] = companies[i];
             }
+
+            companies = newCompanies;
         }
 
-        public Company getById(String id) {
+        companies[size] = company;
+        size++;
 
-            for (int i = 0; i < size; i++) {
+        return true;
+    }
 
-                if (companies[i].getCompanyId().equals(id)) {
-                    return companies[i];
-                }
-            }
+    public void printAll() {
 
-            return null;
+        if (size == 0) {
+            System.out.println("No companies found.");
+            return;
+        }
+
+        for (int i = 0; i < size; i++) {
+            System.out.println(companies[i]);
+            System.out.println("-------------------");
         }
     }
+
+    public Company getById(String id)
+            throws CompanyNotFoundException {
+
+        for (int i = 0; i < size; i++) {
+
+            if (companies[i].getCompanyId().equals(id)) {
+                return companies[i];
+            }
+        }
+
+        throw new CompanyNotFoundException(
+                "Company with ID " + id + " not found."
+        );
+    }
+}
