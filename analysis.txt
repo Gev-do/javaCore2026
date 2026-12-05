@@ -1,0 +1,8 @@
+Total words: 26
+Total characters: 180
+Total lines: 5
+Java occurrences: 5
+Longest word: applications
+Character 'a' count: 22
+Longest line: Java is a powerful programming language.
+Total sentences: 5
